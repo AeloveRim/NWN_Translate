@@ -1,0 +1,14 @@
+F:
+cd F:\LLM\NWN_Trans
+
+
+powershell -ExecutionPolicy Bypass -File nwn_pipeline.ps1 -Step Unpack -ModulePath "F:\LLM\NWN_Trans\mod\The Aielund Saga Act I - Nature Abhors a Vacuum.mod"
+python translate_nwn_fr.py
+powershell -ExecutionPolicy Bypass -File nwn_pipeline.ps1 -Step Repack -ModulePath "F:\LLM\NWN_Trans\mod\The Aielund Saga Act I - Nature Abhors a Vacuum.mod"
+
+
+OU
+
+powershell -ExecutionPolicy Bypass -File nwn_pipeline.ps1 -Step Unpack -TlkOnly -CustomTlkPath "F:\LLM\NWN_Trans\mod\prc8_consortium.tlk"
+python translate_nwn_fr.py --use-glossary
+powershell -ExecutionPolicy Bypass -File nwn_pipeline.ps1 -Step Repack -TlkOnly
